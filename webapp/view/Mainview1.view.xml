@@ -1,0 +1,56 @@
+<mvc:View controllerName="com.tableproject.controller.Mainview1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Employee Responsive Table">
+
+        <content>
+
+            <SearchField width="100%" placeholder="Search by Name or City" liveChange=".onSearch"/>
+
+            <Table id="idTable" items="{/employees}" growing="true" growingThreshold="10" inset="false" autoPopinMode="false" alternateRowColors="true" contextualWidth="Inherit" sticky="ColumnHeaders" fixedLayout="true">
+
+                <columns>
+
+                    <Column>
+                        <Text text="nameofthestudentnameofthestudent"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="City"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Role"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Salary"/>
+                    </Column>
+
+                    <Column>
+                        <Text text="Status"/>
+                    </Column>
+
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+
+                            <Text text="{nameofthestudent}"/>
+                            <Text text="{city}"/>
+                            <Text text="{role}"/>
+                            <Text text="{= '₹ ' + ${salary} }"/>
+
+                            <ObjectStatus text="{status}" state="{= ${status} === 'Active' ? 'Success' : 'Error' }"/>
+
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </content>
+    </Page>
+</mvc:View>
